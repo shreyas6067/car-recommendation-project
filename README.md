@@ -1,1 +1,2 @@
 # car-recommendation-project
+The Car Recommendation System is an intelligent decision-support application that recommends cars based on user preferences and constraints. It uses data filtering and comparison techniques to analyze multiple car attributes such as budget, performance, fuel efficiency, and comfort. The system delivers personalized recommendations, enhancing user experience and simplifying the car-buying decision process.
