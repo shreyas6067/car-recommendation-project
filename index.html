@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Car Recommendation System</title>
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<!-- Bootstrap Icons CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+    }
+    .hero {
+      background: url('../static/images/luxurious-car.jpg') center/cover no-repeat;
+      height: 600px;
+      padding: 100px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+      /* CAR FINDER SECTION */
+    .car-finder {
+      background: #fff;
+      margin-top: -60px;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    .finder-container .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .tabs button {
+      padding: 8px 16px;
+      border: none;
+      background: #e0e0e0;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    .tabs button.active {
+      background: #007bff;
+      color: white;
+    }
+
+    .finder-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .finder-header input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+    }
+    .city-selector {
+      display: flex;
+      flex-direction: column;
+    }
+    .city-selector select {
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .filter-container {
+      /* background-color: #fff; */
+      border-radius: 12px;
+      padding: 20px;
+      margin: 0 auto;
+      max-width: 95%;
+    }
+
+    .filter-item {
+      min-width: 180px;
+    }
+
+  .car-card {
+    background: #fff;
+    border-radius: 12px;
+    /* box-shadow: 0 4px 12px rgba(0,0,0,0.1); */
+    overflow: hidden;
+    text-align: center;
+    padding: 15px;
+  }
+
+  .car-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .car-card p {
+    margin: 8px 0 0;
+    font-weight: bold;
+    color: #333;
+  }
+
+  .car-details {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 4px;
+  }
+  /* #service {
+    background: #f8f9fa;
+  } */
+  
+  .section-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #333;
+  }
+  
+ /* Service Cards */
+  /* Service Cards */
+/* Service Cards */
+.service-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  border-radius: 12px;
+  background-color: #fff; /* Ensure there's a base background color */
+}
+
+/* Hover Effect */
+.service-card:hover {
+  color: white !important;
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+   background-color: #f1f1f1 !important;
+}
+
+
+
+  .service-title {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .service-card p {
+    color: #6c757d;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 768px) {
+    .service-card {
+      padding: 3rem 2rem;
+    }
+
+    .service-title {
+      font-size: 1.1rem;
+    }
+  }
+
+  .h-100 {
+    height: 100%;
+  }
+
+  /* Adding hover effect */
+  .service-card:hover {
+    background-color: #f0f9ff;
+  }
+
+  /* Add spacing to cards */
+  .col-md-3 {
+    display: flex;
+    justify-content: center;
+  }
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      color: #333;
+    }
+    .login-buttons a {
+      margin: 10px;
+    }
+    .contact-box {
+      padding: 2rem;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+    footer {
+      background-color: #111;
+      color: #aaa;
+    }
+ 
+
+  .section-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #333;
+  }
+
+  .img-fluid {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Advantages Cards */
+  .card {
+    border-radius: 10px;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .icon-container {
+    font-size: 2rem;
+  }
+
+  .emoji {
+    font-size: 3rem;
+  }
+
+  .card h5 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #333;
+  }
+
+  .card p {
+    color: #6c757d;
+  }
+
+  /* Media Queries for Mobile */
+  @media (max-width: 768px) {
+    #about {
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+    }
+
+    .row {
+      flex-direction:column;
+    }
+
+    .card {
+      padding: 3rem 2rem;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <i class="bi bi-car-front-fill me-2 fs-2"></i> CarRecommender
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#service">Service</a></li>
+        <li class="nav-item"><a class="nav-link" href="#feedback">Feedback</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+     <div class="d-flex">
+        <a href="/userLogin" class="btn btn-outline-light me-2">User</a>
+        <a href="/adminLogin" class="btn btn-outline-light">Admin</a>
+      </div>
+  </div>
+</nav>
+
+<!-- Hero / Home -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Find Your Perfect Car</h1>
+    <p>Smart and personalized car recommendations tailored just for you</p>
+    <!-- <div class="login-buttons">
+      <a href="/userLogin" class="btn btn-primary btn-lg">User Login</a>
+      <a href="/adminLogin" class="btn btn-outline-light btn-lg">Admin Login</a>
+    </div> -->
+  </div>
+</section>
+
+<!-- CAR FINDER SECTION -->
+<section class="car-finder">
+  <div class="finder-container">
+    <div class="finder-header">
+    <!-- Filter Section Title -->
+<h2 class="text-center fw-bold my-4">Find Your Perfect Car</h2>
+
+<!-- Filter controls -->
+<!-- <div class="filter-container d-flex flex-wrap justify-content-between align-items-end gap-3 p-3 shadow-sm rounded bg-white">
+  <div class="filter-item">
+    <label for="brand" class="form-label fw-semibold">Brand</label>
+    <select id="brand" class="form-select">
+      <option value="">All</option>
+      <option value="Toyota">Toyota</option>
+      <option value="Hyundai">Hyundai</option>
+      <option value="Maruti Suzuki">Maruti Suzuki</option>
+      <option value="Tata">Tata</option>
+      <option value="Mahindra">Mahindra</option>
+      <option value="Honda">Honda</option>
+      <option value="Kia">Kia</option>
+      <option value="Skoda">Skoda</option>
+      <option value="Volkswagen">Volkswagen</option>
+      <option value="MG">MG</option>
+      <option value="Mercedes">Mercedes</option>
+      <option value="Bmw">BMW</option>
+      <option value="Audi">Audi</option>
+      <option value="Land Rover">Land Rover</option>
+      <option value="Volvo">Volvo</option>
+    </select>
+  </div>
+
+  <div class="filter-item">
+    <label for="budget" class="form-label fw-semibold">Budget</label>
+    <select id="budget" class="form-select">
+      <option value="">All</option>
+      <option value="mid">₹5L - ₹20L</option>
+      <option value="high">₹20L+</option>
+    </select>
+  </div>
+
+  <div class="filter-item">
+    <label for="fuel" class="form-label fw-semibold">Fuel Type</label>
+    <select id="fuel" class="form-select">
+      <option value="">All</option>
+      <option value="Petrol">Petrol</option>
+      <option value="Diesel">Diesel</option>
+      <option value="Electric">Electric</option>
+    </select>
+  </div>
+
+  <div class="ms-auto">
+    <button class="btn btn-outline-danger mt-2" id="resetBtn">Reset Filters</button>
+  </div>
+</div> -->
+
+    </div>
+
+    
+   <!-- CAR LIST -->
+   <!-- <div id="car-list" class="car-list">
+   
+  </div> -->
+  <!-- Swiper Car List -->
+<div class="swiper mySwiper mt-4">
+  <div class="swiper-wrapper" id="car-list">
+    <!-- JS will inject slides here -->
+  </div>
+  <div class="swiper-pagination"></div>
+</div>
+
+
+  </div>
+</section>
+
+<!-- Car Detail Modal -->
+<div class="modal fade" id="carDetailModal" tabindex="-1" aria-labelledby="carDetailModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="carDetailModalLabel">Car Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <!-- <div class="col-md-6">
+            <img id="modalCarImage" class="img-fluid rounded" alt="Car Image">
+          </div> -->
+          <div class="col-md-6">
+            <h4 id="modalCarName"></h4>
+            <p><strong>Brand:</strong> <span id="modalCarBrand"></span></p>
+            <p><strong>Fuel:</strong> <span id="modalCarFuel"></span></p>
+            <p><strong>Price:</strong> <span id="modalCarPrice"></span></p>
+            <p><strong>Range:</strong> <span id="modalCarRange">400-500km</span></p>
+            <p><strong>Showroom:</strong> <span id="modalCarShowroom">Auto Galaxy, MG Road, Mumbai</span></p>
+            <p><strong>Contact:</strong> <span id="modalCarContact">+91 98765 43210</span></p>
+            <p><strong>Features:</strong></p>
+            <ul id="modalCarFeatures">
+              <li>ABS</li>
+              <li>Airbags</li>
+              <li>Touchscreen Display</li>
+              <li>Reverse Camera</li>
+              <li>Automatic Climate Control</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- About Section -->
+<section id="about" class="py-5 bg-light mt-4">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Left Side Image -->
+      <div class="col-md-6 mb-4 mb-md-0">
+        <img src="../static/images/img-3.jpg" alt="Car Recommendation" class="img-fluid rounded shadow-lg">
+      </div>
+      
+      <!-- Right Side Information -->
+      <div class="col-md-6">
+        <h2 class="section-title mb-3">About Us</h2>
+        <p class="text-muted">
+          Our intelligent car recommendation system leverages your preferences, budget, and location to suggest the most suitable cars for you. Whether you're looking for a fuel-efficient city car or a powerful SUV, we've got you covered.
+        </p>
+        <p>Our services revolve as per the local people's requirements and needs that make us available to every customer. We always aim to please our customers with our co-operative staff, positive experience, and undying devotion towards our clients as they are the gems who make us what we are today and for whom we grow and prosper.</p>
+      </div>
+    </div>
+
+    <!-- Advantages Section -->
+    <div class="row mt-5">
+      <h3 class="text-center mb-4">Why Choose Our Car Recommendations?</h3>
+      <div class="col-md-4 mb-3">
+        <div class="card p-4 text-center shadow-sm border-light">
+          <div class="icon-container mb-3">
+            <span class="emoji">🚗</span>
+          </div>
+          <h5>Fuel Efficiency</h5>
+          <p class="text-muted">We help you find the most fuel-efficient cars for your budget.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card p-4 text-center shadow-sm border-light">
+          <div class="icon-container mb-3">
+            <span class="emoji">🌍</span>
+          </div>
+          <h5>Eco-Friendly Choices</h5>
+          <p class="text-muted">Find eco-friendly cars that reduce your carbon footprint.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card p-4 text-center shadow-sm border-light">
+          <div class="icon-container mb-3">
+            <span class="emoji">💡</span>
+          </div>
+          <h5>Smart Suggestions</h5>
+          <p class="text-muted">Get personalized suggestions based on your preferences.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="service" class="py-5">
+  <div class="container">
+    <h2 class="section-title text-center mb-5">Our Services</h2>
+    <div class="row text-center">
+      <div class="col-md-3 mb-4">
+        <div class="service-card p-4 bg-white shadow-sm rounded h-100">
+           <div class="service-icon mb-3">
+            <i class="bi bi-lightbulb-fill text-primary" style="font-size: 3rem;"></i>
+          </div>
+          <h5 class="service-title">Smart Suggestions</h5>
+          <p>AI-based car recommendation based on user inputs.</p>
+        </div>
+      </div>
+      <div class="col-md-3 mb-4">
+        <div class="service-card p-4 bg-white shadow-sm rounded h-100">
+           <div class="service-icon mb-3">
+            <i class="bi bi-gear-fill text-success" style="font-size: 3rem;"></i>
+          </div>
+          <h5 class="service-title">Detailed Specs</h5>
+          <p>Explore cars with complete technical and pricing details.</p>
+        </div>
+      </div>
+      <div class="col-md-3 mb-4">
+        <div class="service-card p-4 bg-white shadow-sm rounded h-100">
+          <div class="service-icon mb-3">
+            <!-- Updated map marker icon -->
+            <i class="bi bi-geo-alt-fill text-warning" style="font-size: 3rem;"></i>
+          </div>
+          <h5 class="service-title">Showroom Locators</h5>
+          <p>Find the nearest showroom and connect easily.</p>
+        </div>
+      </div>
+      <div class="col-md-3 mb-4">
+        <div class="service-card p-4 bg-white shadow-sm rounded h-100">
+           <div class="service-icon mb-3">
+            <i class="bi bi-speedometer2 text-danger" style="font-size: 3rem;"></i>
+          </div>
+          <h5 class="service-title">Admin Dashboard</h5>
+          <p>Manage cars, models, and more through admin access.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feedback -->
+<section id="feedback" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="section-title">Feedback</h2>
+    <p class="text-center">Your feedback helps us improve. Share your experience and suggestions with us!</p>
+    <form class="row g-3 mt-4" method="post" action="/feedback">
+      <div class="col-md-6">
+        <input type="text" class="form-control" name="name" placeholder="Your Name" required>
+      </div>
+      <div class="col-md-6">
+        <input type="email" class="form-control" name="email" placeholder="Your Email" required>
+      </div>
+      <div class="col-12">
+        <textarea class="form-control" rows="4" name="message" placeholder="Your Feedback" required></textarea>
+      </div>
+      <div class="col-12 text-center">
+        <button type="submit" class="btn btn-primary">Submit Feedback</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-5">
+  <div class="container">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="contact-box">
+          <h4>Reach Out</h4>
+          <p><strong>Email:</strong> support@carrecommender.com</p>
+          <p><strong>Phone:</strong> +91 98765 43210</p>
+          <p><strong>Location:</strong> 123 Car Street, Auto City, India</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.2213241809843!2d73.91198237421186!3d18.561706382556607!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c10f17e2caa1%3A0x5e6e594abfd8cd89!2sMagarpatta%20City%2C%20Pune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1680705743447!5m2!1sen!2sin" 
+          width="100%" 
+          height="300" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-4 text-center">
+  <div class="container">
+    <small>&copy; 2025 Car Recommendation System. All Rights Reserved.❤️</small>
+  </div>
+</footer>
+
+<!-- Bootstrap JS Bundle (includes Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Swiper JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+ const cars = [
+  { name: "Mahindra Thar", brand: "Mahindra", budget: "high", fuel: "Diesel", price: "₹15.49 Lakh", img: "../static/brand-car/Mahindra Thar.jpg" },
+  { name: "Tata Nexon", brand: "Tata", budget: "mid", fuel: "Petrol", price: "₹8.10 Lakh", img: "../static/brand-car/Tata Nexon.jpg" },
+  { name: "Maruti Suzuki Baleno", brand: "Maruti Suzuki", budget: "mid", fuel: "Petrol", price: "₹6.66 Lakh", img: "../static/brand-car/maruti suzuki baleno.jpg" },
+  { name: "Toyota Fortuner", brand: "Toyota", budget: "high", fuel: "Diesel", price: "₹33.43 Lakh", img: "../static/brand-car/Toyota Fortuner.jpg" },
+  { name: "Honda City", brand: "Honda", budget: "mid", fuel: "Petrol", price: "₹11.63 Lakh", img: "../static/brand-car/Honda City.jpg" },
+  { name: "Hyundai Creta", brand: "Hyundai", budget: "mid", fuel: "Diesel", price: "₹10.87 Lakh", img: "../static/brand-car/Hyundai Creta.jpg" },
+  { name: "Kia Seltos", brand: "Kia", budget: "mid", fuel: "Petrol", price: "₹10.90 Lakh", img: "../static/brand-car/Kia Seltos.jpg" },
+  { name: "Skoda Kushaq", brand: "Skoda", budget: "mid", fuel: "Petrol", price: "₹11.89 Lakh", img: "../static/brand-car/Skoda Kushaq.jpg" },
+  { name: "Volkswagen Virtus", brand: "Volkswagen", budget: "mid", fuel: "Petrol", price: "₹11.48 Lakh", img: "../static/brand-car/Volkswagen Virtus.jpg" },
+  { name: "MG Hector", brand: "MG", budget: "high", fuel: "Petrol", price: "₹15.00 Lakh", img: "../static/brand-car/MG Hector.jpg" },
+  { name: "Mercedes-Benz C-Class", brand: "Mercedes", budget: "high", fuel: "Diesel", price: "₹58.60 Lakh", img: "../static/brand-car/Mercedes-Benz C-Class.jpg" },
+  { name: "BMW X5", brand: "Bmw", budget: "high", fuel: "Diesel", price: "₹96.00 Lakh", img: "../static/brand-car/BMW X5.jpg" },
+  { name: "Audi A4", brand: "Audi", budget: "high", fuel: "Petrol", price: "₹45.34 Lakh", img: "../static/brand-car/Audi A4.jpg" },
+  { name: "Land Rover Defender", brand: "Land Rover", budget: "high", fuel: "Diesel", price: "₹93.55 Lakh", img: "../static/brand-car/Land Rover Defender.jpg" },
+  { name: "Volvo XC60", brand: "Volvo", budget: "high", fuel: "Petrol", price: "₹67.85 Lakh", img: "../static/brand-car/Volvo XC60.jpg" }
+];
+
+
+
+  const carList = document.getElementById("car-list");
+
+  function displayCars(filterCars) {
+    carList.innerHTML = "";
+    filterCars.forEach(car => {
+      const card = document.createElement("div");
+      card.className = "swiper-slide car-card";
+      card.innerHTML = `<img src="${car.img}" alt="${car.name} class="car-image" style="cursor: pointer;"
+       data-img="${car.img}" 
+       data-name="${car.name}" 
+       data-brand="${car.brand}" 
+       data-fuel="${car.fuel}" 
+       data-price="${car.price}">
+      <p><strong>${car.name}</strong></p>
+      <p>Price: ${car.price}</p>
+
+      <button class="btn btn-primary btn-sm view-more-btn mt-2">
+        View More
+      </button>
+      `;
+      carList.appendChild(card);
+      // Attach click listener to the "View More" button
+      const viewMoreBtn = card.querySelector(".view-more-btn");
+        viewMoreBtn.addEventListener("click", () => {
+            // Redirect to the login page
+            window.location.href = "/userLogin"; // Change to your actual login page
+        });
+    });
+
+  //    // Attach event to "View More" buttons
+  //   document.querySelectorAll(".view-more-btn").forEach(button => {
+  //   button.addEventListener("click", function () {
+  //     document.getElementById("modalCarName").innerText = this.dataset.name;
+  //     document.getElementById("modalCarBrand").innerText = this.dataset.brand;
+  //     document.getElementById("modalCarFuel").innerText = this.dataset.fuel;
+  //     document.getElementById("modalCarPrice").innerText = this.dataset.price;
+
+  //     // Show modal
+  //     const modal = new bootstrap.Modal(document.getElementById("carDetailModal"));
+  //     modal.show();
+  //   });
+  // });
+
+
+    swiper.update(); // Update Swiper after modifying slides
+  }
+
+  // Filter logic
+  function applyFilters() {
+    const brand = document.getElementById("brand").value;
+    const budget = document.getElementById("budget").value;
+    const fuel = document.getElementById("fuel").value;
+
+    const filtered = cars.filter(car =>
+      (brand === "" || car.brand === brand) &&
+      (budget === "" || car.budget === budget) &&
+      (fuel === "" || car.fuel === fuel)
+    );
+    displayCars(filtered);
+  }
+
+  // Initialize Swiper
+  const swiper = new Swiper(".mySwiper", {
+    slidesPerView: 2,
+    spaceBetween: 20,
+    autoplay: {
+      delay: 2000,
+      disableOnInteraction: false
+    },
+    loop: true,
+    breakpoints: {
+      768: { slidesPerView: 3 },
+      992: { slidesPerView: 4 }
+    }
+  });
+
+  // Display initial cards
+  displayCars(cars);
+
+  // Event listeners
+  document.getElementById("brand").addEventListener("change", applyFilters);
+  document.getElementById("budget").addEventListener("change", applyFilters);
+  document.getElementById("fuel").addEventListener("change", applyFilters);
+
+ 
+  document.getElementById("resetBtn").addEventListener("click", () => {
+  document.getElementById("brand").value = "";
+  document.getElementById("budget").value = "";
+  document.getElementById("fuel").value = "";
+  displayCars(cars);
+});
+
+displayCars(cars);
+</script>
+
+</body>
+</html>
+
+
+
+<!--  data-name="${car.name}"
+        data-brand="${car.brand}"
+        data-fuel="${car.fuel}"
+        data-price="${car.price}" -->

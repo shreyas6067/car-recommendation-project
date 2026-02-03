@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin Dashboard - Car Management</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light">
+    <div class="container mt-4">
+      <h2 class="mb-4">Admin Dashboard</h2>
+
+      <!-- Add Car Form -->
+      <div class="card mb-5">
+        <div class="card-header">Add New Car</div>
+        <div class="card-body">
+          <form
+            action="/admin/add_car"
+            method="POST"
+            enctype="multipart/form-data"
+          >
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label for="car_name">Car Name:</label>
+                <input
+                  type="text"
+                  name="car_name"
+                  class="form-control"
+                  placeholder="Car Name"
+                  required
+                />
+              </div>
+              <div class="col-md-4">
+                <label for="car_brand">Car Brand:</label>
+                <select
+                  name="car_brand"
+                  id="car_brand"
+                  class="form-control"
+                  required
+                >
+                  <option value="">-- Select Brand --</option>
+                  <option value="Mahindra">Mahindra</option>
+                  <option value="Tata">Tata</option>
+                  <option value="Maruti Suzuki">Maruti Suzuki</option>
+                  <option value="Toyota">Toyota</option>
+                  <option value="Honda">Honda</option>
+                  <option value="Hyundai">Hyundai</option>
+                  <option value="Kia">Kia</option>
+                  <option value="Skoda">Skoda</option>
+                  <option value="Volkswagen">Volkswagen</option>
+                  <option value="MG">MG</option>
+                  <option value="Mercedes">Mercedes</option>
+                  <option value="Bmw">Bmw</option>
+                  <option value="Audi">Audi</option>
+                  <option value="Land Rover">Land Rover</option>
+                  <option value="Volvo">Volvo</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label for="fuel_type">Fuel Type:</label>
+                <select name="fuel_type" id="fuel_type" class="form-control">
+                  <option value="">-- Fuel Type --</option>
+                  <option value="Petrol">Petrol</option>
+                  <option value="Diesel">Diesel</option>
+                  <option value="Electric">Electric</option>
+                  <option value="Hybrid">Hybrid</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label for="fuel_type">Car Type:</label>
+                <select name="car_type" class="form-control">
+                  <option value="">-- Car Type --</option>
+                  <option value="SUV">SUV</option>
+                  <option value="Sedan">Sedan</option>
+                  <option value="Hatchback">Hatchback</option>
+                  <option value="Coupe">Coupe</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label for="drive_type">Drive Type:</label>
+                <select name="drive_type" class="form-control">
+                  <option value="">-- Drive Type --</option>
+                  <option value="Auto">Auto</option>
+                  <option value="Manual">Manual</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label for="fuel_type">Car Price:</label>
+                <input
+                  type="number"
+                  name="price"
+                  class="form-control"
+                  placeholder="Car Price"
+                  required
+                />
+              </div>
+
+              <!-- Features -->
+              <div class="col-12">
+                <label class="form-label">Car Features:</label><br />
+                <div class="form-check form-check-inline">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    name="sunroof"
+                  />
+                  <label class="form-check-label">Sunroof</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    name="camera360"
+                  />
+                  <label class="form-check-label">360 Camera</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    name="infotainment"
+                  />
+                  <label class="form-check-label">Infotainment</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    name="power_outlets"
+                  />
+                  <label class="form-check-label">Power Outlets</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    name="auto_hold"
+                  />
+                  <label class="form-check-label">Auto Hold</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    name="ventilated_seats"
+                  />
+                  <label class="form-check-label">Ventilated Seats</label>
+                </div>
+              </div>
+
+              <!-- Showroom Details -->
+              <div class="col-md-4">
+                <input
+                  type="text"
+                  name="showroom_name"
+                  class="form-control"
+                  placeholder="Showroom Name"
+                  required
+                />
+              </div>
+              <div class="col-md-4">
+                <input
+                  type="text"
+                  name="showroom_phone"
+                  class="form-control"
+                  placeholder="Showroom Phone"
+                  required
+                />
+              </div>
+              <div class="col-md-4">
+                <input
+                  type="text"
+                  name="showroom_address"
+                  class="form-control"
+                  placeholder="Showroom Address"
+                  required
+                />
+              </div>
+
+              <!-- Images -->
+              <div class="col-md-6">
+                <label>Front Image:</label
+                ><input
+                  type="file"
+                  name="front_image"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label>Rear Image:</label
+                ><input
+                  type="file"
+                  name="rear_image"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <div class="col-12 mt-3">
+                <button type="submit" class="btn btn-primary">Add Car</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Car Table -->
+      <h4>All Cars</h4>
+      <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Brand</th>
+            <th>Fuel</th>
+            <th>Type</th>
+            <th>Drive</th>
+            <th>Price</th>
+            <th>Showroom</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Front</th>
+            <th>Rear</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for car in cars %}
+          <tr>
+            <td>{{ car.Id }}</td>
+            <td>{{ car.CarName }}</td>
+            <td>{{ car.CarBrand }}</td>
+            <td>{{ car.FuelType }}</td>
+            <td>{{ car.CarType }}</td>
+            <td>{{ car.DriveType }}</td>
+            <td>{{ car.CarPrice }}</td>
+            <td>{{ car.ShowroomName }}</td>
+            <td>{{ car.ShowroomPhone }}</td>
+            <td>{{ car.ShowroomAddress }}</td>
+            <td>
+              <img
+                src="{{ url_for('static', filename=car.FrontImage.split('static/')[-1].replace('\\', '/')) }}"
+                width="80"
+              />
+            </td>
+            <td>
+              <img
+                src="{{ url_for('static', filename=car.RearImage.split('static/')[-1].replace('\\', '/')) }}"
+                width="80"
+              />
+            </td>
+            <td>
+              <!-- Future: Add edit/delete -->
+              <!-- Example: <a href="/admin/edit_car/{{ car.Id }}" class="btn btn-sm btn-warning">Edit</a> -->
+              <a
+                href="/admin/delete_car/{{ car.Id }}"
+                class="btn btn-sm btn-danger"
+                >Delete</a
+              >
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>

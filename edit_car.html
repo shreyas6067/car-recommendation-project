@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Car</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+   <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+      body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .navbar-brand,
+    .nav-link,
+    span {
+      color: white !important;
+    }
+  </style>
+</head>
+<body>
+
+     <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-dark px-4">
+    <div class="container-fluid">
+       <a class="navbar-brand d-flex align-items-center" href="#!">
+        <i class="bi bi-car-front-fill me-2 fs-2"></i> CarRecommender
+      </a>
+      <div class="ms-auto d-flex align-items-center">
+        <span class="me-3 fw-semibold">Welcome,admin!</span>
+        <a class="btn btn-outline-light btn-sm" href="/adminDashboard">BACK</a>
+      </div>
+    </div>
+  </nav>
+
+<div class="container mt-5">
+  <h3>Edit Car: {{ car.CarName }}</h3>
+
+  <form action="/admin/edit_car/{{ car.Id }}" method="POST" enctype="multipart/form-data">
+    <div class="row g-3">
+
+      <!-- Car Name -->
+      <div class="col-md-4">
+        <label>Car Name:</label>
+        <input type="text" name="car_name" class="form-control" value="{{ car.CarName }}">
+      </div>
+
+      <!-- Car Brand -->
+      <div class="col-md-4">
+        <label>Car Brand:</label>
+        <select name="car_brand" class="form-control">
+          <option value="">-- Select Brand --</option>
+          {% for brand in ['Mahindra','Tata','Maruti Suzuki','Toyota','Honda','Hyundai','Kia','Skoda','Volkswagen','MG','Mercedes','Bmw','Audi','Land Rover','Volvo'] %}
+          <option value="{{ brand }}" {% if car.CarBrand == brand %}selected{% endif %}>{{ brand }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Fuel Type -->
+      <div class="col-md-4">
+        <label>Fuel Type:</label>
+        <select name="fuel_type" class="form-control">
+          {% for fuel in ['Petrol','Diesel','Electric','Hybrid','CNG'] %}
+          <option value="{{ fuel }}" {% if car.FuelType == fuel %}selected{% endif %}>{{ fuel }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Car Type -->
+      <div class="col-md-4">
+        <label>Car Type:</label>
+        <select name="car_type" class="form-control">
+          {% for ctype in ['SUV','Sedan','Hatchback','Coupe'] %}
+          <option value="{{ ctype }}" {% if car.CarType == ctype %}selected{% endif %}>{{ ctype }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Drive Type -->
+      <div class="col-md-4">
+        <label>Drive Type:</label>
+        <select name="drive_type" class="form-control">
+          {% for drive in ['Auto','Manual'] %}
+          <option value="{{ drive }}" {% if car.DriveType == drive %}selected{% endif %}>{{ drive }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Car Price -->
+      <div class="col-md-4">
+        <label>Car Price:</label>
+        <input type="number" name="price" class="form-control" value="{{ car.CarPrice }}" required>
+      </div>
+
+      <!-- Features -->
+      <div class="col-12">
+        <label>Car Features:</label><br>
+        {% set features = {
+          'Sunroof': 'Sunroof',
+          'Camera360': '360 Camera',
+          'InfotainmentSystem': 'Infotainment',
+          'PowerOutlets': 'Power Outlets',
+          'AutoHold': 'Auto Hold',
+          'VentilatedSeats': 'Ventilated Seats'
+        } %}
+        {% for field, label in features.items() %}
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="{{ field }}" {% if car[field] %}checked{% endif %}>
+            <label class="form-check-label">{{ label }}</label>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Showroom Info -->
+      <div class="col-md-4">
+        <label>Showroom Name</label>
+        <input type="text" name="showroom_name" class="form-control" value="{{ car.ShowroomName }}" >
+      </div>
+      <div class="col-md-4">
+        <label>Showroom Phone</label>
+        <input type="text" name="showroom_phone" class="form-control" value="{{ car.ShowroomPhone }}" >
+      </div>
+      <div class="col-md-4">
+        <label>Showroom Address</label>
+        <input type="text" name="showroom_address" class="form-control" value="{{ car.ShowroomAddress }}" >
+      </div>
+
+      <!-- Images -->
+      <div class="col-md-6">
+        <label>Front Image:</label>
+        <input type="file" name="front_image" class="form-control">
+        {% if car.FrontImage %}
+        <img src="{{ url_for('static', filename=car.FrontImage.split('static/')[-1].replace('\\', '/')) }}" width="100" class="mt-2">
+        {% endif %}
+      </div>
+      <div class="col-md-6">
+        <label>Rear Image:</label>
+        <input type="file" name="rear_image" class="form-control">
+        {% if car.RearImage %}
+        <img src="{{ url_for('static', filename=car.RearImage.split('static/')[-1].replace('\\', '/')) }}" width="100" class="mt-2">
+        {% endif %}
+      </div>
+
+      <!-- Buttons -->
+      <div class="col-12 mt-4">
+        <button type="submit" class="btn btn-success">Update Car</button>
+        <a href="/adminDashboard" class="btn btn-secondary">Cancel</a>
+      </div>
+    </div>
+  </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Car Recommender Dashboard</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      /* background-color: #f5f7fa; */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .navbar {
+      background: linear-gradient(90deg, #343a40, #23272b);
+    }
+
+    .navbar-brand, .nav-link, .navbar span {
+      color: #ffffff !important;
+    }
+
+    h2 {
+      color: #343a40;
+    }
+
+    .filter-container {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .filter-item {
+      flex: 1 1 200px;
+    }
+
+    .btn-outline-danger {
+      border-radius: 20px;
+    }
+
+    .car-card {
+      border: none;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+
+    .car-card:hover {
+      /* transform: scale(1.01); */
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .car-card img {
+      border-radius: 10px;
+    }
+
+    .card-body h5 {
+      color: #2c3e50;
+    }
+
+    .card-body p {
+      margin-bottom: 5px;
+      color: #555;
+      font-size: 1.0rem;
+    }
+
+    /* @media (max-width: 768px) {
+      .filter-container {
+        flex-direction: column !important;
+        gap: 15px;
+      }
+    } */
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg px-4">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <i class="bi bi-car-front-fill me-2 fs-2"></i> CarRecommender
+      </a>
+      <div class="ms-auto d-flex align-items-center">
+        <span class="me-3 fw-semibold">Welcome, {{ username }}!</span>
+        <a class="btn btn-outline-light btn-sm" href="/logout">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Filter Section -->
+  <div class="container my-5">
+    <h2 class="text-center fw-bold mb-4">Find Your Perfect Car</h2>
+    <div class="filter-container d-flex flex-wrap justify-content-between align-items-end gap-3">
+      
+      <!-- Brand -->
+      <div class="filter-item">
+        <label for="brand" class="form-label fw-semibold">Brand</label>
+        <select id="brand" class="form-select">
+          <option value="">All</option>
+          <option>Toyota</option>
+          <option>Hyundai</option>
+          <option>Maruti Suzuki</option>
+          <option>Tata</option>
+          <option>Mahindra</option>
+          <option>Honda</option>
+          <option>Kia</option>
+          <option>Skoda</option>
+          <option>Volkswagen</option>
+          <option>MG</option>
+          <option>Mercedes</option>
+          <option>BMW</option>
+          <option>Audi</option>
+          <option>Land Rover</option>
+          <option>Volvo</option>
+        </select>
+      </div>
+
+      <!-- Budget -->
+      <div class="filter-item">
+        <label for="budget" class="form-label fw-semibold">Budget</label>
+        <select id="budget" class="form-select">
+          <option value="">All</option>
+          <option value="lt5">Under ₹5L</option>
+          <option value="5to10">₹5L - ₹10L</option>
+          <option value="10to20">₹10L - ₹20L</option>
+          <option value="20to40">₹20L - ₹40L</option>
+          <option value="40to60">₹40L - 60L</option>
+          <option value="60to80">₹60L - 80L</option>
+          <option value="gt80">80L+</option>
+        </select>
+      </div>
+
+
+      <!-- Fuel Type -->
+      <div class="filter-item">
+        <label for="fuel" class="form-label fw-semibold">Fuel Type</label>
+        <select id="fuel" class="form-select">
+          <option value="">All</option>
+          <option>Petrol</option>
+          <option>Diesel</option>
+          <option>Electric</option>
+          <option>Hybrid</option>
+          <option>CNG</option>
+        </select>
+      </div>
+
+      <!-- Reset Button -->
+      <div class="ms-auto">
+        <button class="btn btn-outline-danger" id="resetBtn">Reset Filters</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+<div class="text-center my-4" id="loadingSpinner" style="display: none;">
+  <div class="spinner-border text-danger" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</div>
+
+
+  <!-- Car Recommendations -->
+  <div class="container">
+    <div class="row" id="carCards">
+      <!-- Cards will be dynamically injected here -->
+    </div>
+  </div>
+
+
+
+<!-- On-Road Price Modal -->
+<div class="modal fade" id="priceModal" tabindex="-1" aria-labelledby="priceModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 shadow">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="priceModalLabel">On-Road Price Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="modalContent">
+          <!-- Dynamic content will be injected here -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const brandEl = document.getElementById('brand');
+      const budgetEl = document.getElementById('budget');
+      const fuelEl = document.getElementById('fuel');
+      const resetBtn = document.getElementById('resetBtn');
+      const carCards = document.getElementById('carCards');
+
+      const fetchCars = async () => {
+  carCards.innerHTML = '';
+  document.getElementById('loadingSpinner').style.display = 'block';
+
+  const brand = brandEl.value;
+  const budget = budgetEl.value;
+  const fuel = fuelEl.value;
+
+  const params = new URLSearchParams({ brand, budget, fuel });
+  
+  try {
+    const res = await fetch(`/get_cars?${params.toString()}`);
+    const cars = await res.json();
+    // Sort cars by price (ascending)
+    cars.sort((a, b) => a.price - b.price);
+
+    displayCars(cars);
+  } catch (error) {
+    console.error('Error fetching cars:', error);
+    carCards.innerHTML = '<p class="text-danger text-center">Failed to fetch cars. Please try again.</p>';
+  } finally {
+    document.getElementById('loadingSpinner').style.display = 'none';
+  }
+};
+
+
+      const displayCars = (cars) => {
+        carCards.innerHTML = '';
+        if (cars.length === 0) {
+          carCards.innerHTML = '<p class="text-muted text-center">No cars match the selected criteria.</p>';
+          return;
+        }
+
+        cars.forEach(car => {
+          const featureBadges = car.features.split(',').map(feature => `
+            <span class="badge bg-secondary me-1" data-bs-toggle="tooltip" title="${feature.trim()}">${feature.trim()}</span>
+          `).join('');
+
+
+          const col = document.createElement('div');
+          col.className = 'col-md-12 mb-4';
+          col.innerHTML = `
+  <div class="card car-card shadow-sm p-4 rounded-4 border-0">
+    <div class="row g-4 align-items-center">
+      
+      <!-- Left: Car Images -->
+      <div class="col-md-6 text-center">
+        <div class="d-flex flex-column align-items-center gap-3">
+          <img src="${car.front_image_url}" class="img-fluid rounded-3 shadow-sm" style="max-width: 70%;" alt="Front View">
+          <img src="${car.rear_image_url}" class="img-fluid rounded-3 shadow-sm" style="max-width: 70%;" alt="Rear View">
+        </div>
+      </div>
+
+      <!-- Right: Car Information -->
+      <div class="col-md-6">
+        <div class="card-body">
+          <h4 class="card-title fw-bold text-primary mb-3">${car.name} <span class="text-muted fs-6">(${car.brand})</span></h4>
+          <p class="mb-2"><i class="bi bi-fuel-pump me-2 text-success"></i><strong>Fuel:</strong> ${car.fuel_type}</p>
+          <p class="mb-2"><i class="bi bi-star me-2 text-warning"></i><strong>Features:</strong> ${featureBadges}</p>
+          <p class="mb-2"><i class="bi bi-currency-rupee me-2 text-info"></i><strong>Price:</strong> ₹${(car.price).toLocaleString()} Lakhs</p>
+          <p class="mb-2"><i class="bi bi-geo-alt me-2 text-danger"></i><strong>Showroom:</strong> ${car.showroom_address}</p>
+          <p class="mb-0"><i class="bi bi-telephone me-2 text-secondary"></i><strong>Contact:</strong> ${car.showroom_contact}</p>
+
+          <!-- Check On-Road Price Button -->
+            
+            <button class="btn btn-outline-success mt-3 btn-sm" onclick="showPriceModal('${car.front_image_url}', '${car.name}', '${car.brand}', '${car.showroom_address}', ${car.price})">
+              Check On-Road Price
+            </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+`;
+
+          carCards.appendChild(col);
+        });
+         // Re-enable Bootstrap tooltips
+  const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+  tooltipTriggerList.forEach(el => new bootstrap.Tooltip(el));
+      };
+
+      brandEl.addEventListener('change', fetchCars);
+      budgetEl.addEventListener('change', fetchCars);
+      fuelEl.addEventListener('change', fetchCars);
+      resetBtn.addEventListener('click', () => {
+        brandEl.value = '';
+        budgetEl.value = '';
+        fuelEl.value = '';
+        fetchCars();
+      });
+
+      fetchCars(); // initial load
+    });
+
+//     function checkOnRoadPrice(name, brand, price) {
+//   alert(`Estimated on-road price for ${brand} ${name} is ₹${(price * 1.1).toLocaleString()} Lakhs (approx 10% extra).`);
+// }
+
+
+function showPriceModal(imageUrl, carName, brand, location, exShowroomPrice) {
+  // Generate random charges within a realistic range
+  const registrationFee = Math.floor(Math.random() * (100000 - 50000 + 1)) + 50000; // 50,000 to 100,000
+  const insurance = Math.floor(Math.random() * (50000 - 20000 + 1)) + 20000;        // 20,000 to 50,000
+  const otherCharges = Math.floor(Math.random() * (5000 - 1000 + 1)) + 1000;       // 1,000 to 5,000
+
+  const totalPrice = exShowroomPrice + registrationFee + insurance + otherCharges;
+
+  const formatINR = amount => amount.toLocaleString('en-IN', {
+    style: 'currency',
+    currency: 'INR'
+  });
+
+  const modalHTML = `
+    <div class="row g-4">
+      <div class="col-md-5 text-center">
+        <img src="${imageUrl}" class="img-fluid rounded shadow" alt="${carName}" style="max-height: 250px;">
+      </div>
+      <div class="col-md-7">
+        <h4 class="fw-bold text-primary">${carName} <span class="text-muted fs-6">(${brand})</span></h4>
+        <p><i class="bi bi-geo-alt text-danger me-2"></i><strong>Location:</strong> ${location}</p>
+        <hr>
+        <p><strong>Ex-Showroom Price:</strong> ${formatINR(exShowroomPrice)}</p>
+        <p><strong>Registration Fee:</strong> ${formatINR(registrationFee)}</p>
+        <p><strong>Insurance:</strong> ${formatINR(insurance)}</p>
+        <p><strong>Other Charges:</strong> ${formatINR(otherCharges)}</p>
+        <hr>
+        <h5 class="fw-bold text-success">Total On-Road Price: ${formatINR(totalPrice)}</h5>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('modalContent').innerHTML = modalHTML;
+  const modal = new bootstrap.Modal(document.getElementById('priceModal'));
+  modal.show();
+}
+
+
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
